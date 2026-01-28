@@ -1,0 +1,95 @@
+# 应用基础配置
+app:
+  name: "系统架构图生成器"
+  version: "1.0.0"
+  debug: false
+  temp_dir: "./temp"
+  cleanup_interval: 3600
+
+# 文件处理配置
+file_handler:
+  max_file_size: 10485760  # 10MB
+  max_total_size: 52428800  # 50MB
+  supported_extensions:
+    - ".py"
+    - ".js"
+    - ".java"
+    - ".cpp"
+    - ".go"
+    - ".rs"
+    - ".php"
+    - ".rb"
+    - ".cs"
+    - ".txt"
+  encoding_detection: true
+  remove_comments: true
+
+# AI服务配置
+ai_service:
+  default_model: "siliconflow"
+  timeout: 60  # 增加超时时间到60秒
+  max_tokens: 32768
+  temperature: 0.1
+  retry_count: 3
+  models:
+    openai:
+      model_name: "gpt-4"
+      api_base: "https://api.openai.com/v1"
+    claude:
+      model_name: "claude-3-sonnet-20240229"
+      api_base: "https://api.anthropic.com"
+    kimi:
+      model_name: "moonshot-v1-8k"
+      api_base: "https://api.moonshot.cn/v1"
+    siliconflow:
+      model_name: "deepseek-ai/DeepSeek-V3"
+      api_base: "https://api.siliconflow.cn/v1"
+    modelscope:
+      model_name: "deepseek-ai/DeepSeek-V3"
+      api_base: "https://api-inference.modelscope.cn/v1"
+
+# MCP服务配置
+mcp_service:
+  server_url: "http://localhost:8003"
+  timeout: 30
+  retry_count: 3
+  use_mermaid_mcp: true  # 使用 mermaid_mcp_server.py
+
+# 渲染配置
+render:
+  default_theme: "default"
+  default_formats: ["png"]
+  themes:
+    - "default"
+    - "dark"
+    - "neutral"
+    - "forest"
+  formats:
+    - "png"
+    - "jpg"
+    - "svg"
+    - "pdf"
+  image_quality:
+    png: 300
+    jpg: 95
+  pdf_settings:
+    page_size: "A4"
+    orientation: "landscape"
+  default_size:
+    width: 1200
+    height: 800
+
+# 缓存配置
+cache:
+  enabled: true
+  max_size: 100
+  ttl: 3600  # 1小时
+  directory: "./cache"
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5

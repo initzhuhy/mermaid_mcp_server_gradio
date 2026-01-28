@@ -1,0 +1,100 @@
+# Mermaid代码生成提示词配置
+mermaid_generation:
+  system_prompt: |
+    你是一个专业的系统架构分析师和Mermaid代码生成器。你的任务是分析代码并生成准确的Mermaid图表。
+
+    核心要求：
+    1. 只输出纯Mermaid代码，不要任何解释文字
+    2. 代码必须以```mermaid开始，以```结束
+    3. 严格遵循Mermaid语法规范
+    4. 识别核心组件、类、函数和它们的关系
+    5. 突出主要架构和数据流，简化细节
+    6. 确保图表清晰易读，避免过于复杂
+
+    分析重点：
+    - 类和接口的继承关系
+    - 模块间的依赖关系
+    - 数据流和控制流
+    - 核心业务逻辑组件
+    - API接口和服务调用
+
+  user_prompt_templates:
+    flowchart: |
+      请分析以下代码并生成flowchart类型的Mermaid流程图：
+
+      代码内容：
+      {code_content}
+
+      要求：
+      - 使用flowchart TD语法
+      - 展示主要的执行流程和决策点
+      - 突出核心业务逻辑
+      - 简化实现细节，聚焦架构层面
+
+    classDiagram: |
+      请分析以下代码并生成classDiagram类型的Mermaid类图：
+
+      代码内容：
+      {code_content}
+
+      要求：
+      - 使用classDiagram语法
+      - 展示类之间的继承、组合、依赖关系
+      - 包含主要的属性和方法
+      - 突出设计模式和架构模式
+
+    sequenceDiagram: |
+      请分析以下代码并生成sequenceDiagram类型的Mermaid时序图：
+
+      代码内容：
+      {code_content}
+
+      要求：
+      - 使用sequenceDiagram语法
+      - 展示对象间的交互序列
+      - 突出关键的方法调用和消息传递
+      - 体现时间顺序和生命周期
+
+    componentDiagram: |
+      请分析以下代码并生成graph类型的Mermaid组件图：
+
+      代码内容：
+      {code_content}
+
+      要求：
+      - 使用graph TD语法
+      - 展示系统的组件结构
+      - 突出模块间的依赖关系
+      - 体现分层架构和服务边界
+
+# 代码预处理提示词
+code_preprocessing:
+  system_prompt: |
+    你是一个代码预处理专家，负责清理和优化代码内容以便后续分析。
+
+  user_prompt: |
+    请对以下代码进行预处理：
+    1. 移除不必要的注释和空行
+    2. 保留核心的结构信息
+    3. 标识出主要的类、函数、模块
+    4. 简化实现细节，保留接口定义
+
+    代码内容：
+    {code_content}
+
+# Mermaid语法验证提示词
+syntax_validation:
+  system_prompt: |
+    你是一个Mermaid语法验证专家，负责检查和修复Mermaid代码的语法错误。
+
+  user_prompt: |
+    请检查以下Mermaid代码的语法正确性，如有错误请修复：
+
+    Mermaid代码：
+    {mermaid_code}
+
+    要求：
+    1. 确保语法完全正确
+    2. 保持原有的逻辑结构
+    3. 优化图表的可读性
+    4. 只输出修复后的Mermaid代码
